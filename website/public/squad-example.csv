@@ -1,0 +1,312 @@
+match_day,side,team,player_id,player,position,played_on,opponent,minutes,started,goals,assists,sot,status,note,team_xg,venue
+2026-12-26,home,Harbour Athletic,1,Ari Bell,GK,2026-12-12,Town 2,86,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,1,Ari Bell,GK,2026-12-05,Town 3,82,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,1,Ari Bell,GK,2026-11-28,Town 4,78,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,1,Ari Bell,GK,2026-11-21,Town 5,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,1,Ari Bell,GK,2026-11-14,Town 6,86,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,1,Ari Bell,GK,2026-11-07,Town 7,82,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,1,Ari Bell,GK,2026-10-31,Town 8,78,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,1,Ari Bell,GK,2026-10-24,Town 9,20,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,1,Ari Bell,GK,2026-10-17,Town 10,86,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,2,Theo Vale,DEF,2026-12-19,Town 1,86,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,2,Theo Vale,DEF,2026-12-12,Town 2,82,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,2,Theo Vale,DEF,2026-12-05,Town 3,78,1,0,0,1,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,2,Theo Vale,DEF,2026-11-28,Town 4,90,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,2,Theo Vale,DEF,2026-11-21,Town 5,86,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,2,Theo Vale,DEF,2026-11-14,Town 6,82,1,0,0,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,2,Theo Vale,DEF,2026-11-07,Town 7,78,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,2,Theo Vale,DEF,2026-10-31,Town 8,90,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,2,Theo Vale,DEF,2026-10-24,Town 9,86,1,0,0,1,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,2,Theo Vale,DEF,2026-10-17,Town 10,82,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,3,Tomas Lane,DEF,2026-12-19,Town 1,82,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,3,Tomas Lane,DEF,2026-12-12,Town 2,78,1,0,0,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,3,Tomas Lane,DEF,2026-12-05,Town 3,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,3,Tomas Lane,DEF,2026-11-28,Town 4,86,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,3,Tomas Lane,DEF,2026-11-21,Town 5,82,1,0,0,1,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,3,Tomas Lane,DEF,2026-11-14,Town 6,78,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,3,Tomas Lane,DEF,2026-11-07,Town 7,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,3,Tomas Lane,DEF,2026-10-24,Town 9,82,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,3,Tomas Lane,DEF,2026-10-17,Town 10,78,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,4,Leo Cole,DEF,2026-12-19,Town 1,78,1,0,0,1,Suspended,Card suspension,1.65,home
+2026-12-26,home,Harbour Athletic,4,Leo Cole,DEF,2026-12-12,Town 2,90,1,0,0,0,Suspended,Card suspension,1.65,away
+2026-12-26,home,Harbour Athletic,4,Leo Cole,DEF,2026-12-05,Town 3,86,1,0,0,0,Suspended,Card suspension,1.65,home
+2026-12-26,home,Harbour Athletic,4,Leo Cole,DEF,2026-11-28,Town 4,82,1,0,0,1,Suspended,Card suspension,1.65,away
+2026-12-26,home,Harbour Athletic,4,Leo Cole,DEF,2026-11-21,Town 5,19,0,0,0,0,Suspended,Card suspension,1.65,home
+2026-12-26,home,Harbour Athletic,4,Leo Cole,DEF,2026-11-14,Town 6,90,1,0,0,0,Suspended,Card suspension,1.65,away
+2026-12-26,home,Harbour Athletic,4,Leo Cole,DEF,2026-11-07,Town 7,86,1,0,0,1,Suspended,Card suspension,1.65,home
+2026-12-26,home,Harbour Athletic,4,Leo Cole,DEF,2026-10-31,Town 8,82,1,0,0,0,Suspended,Card suspension,1.65,away
+2026-12-26,home,Harbour Athletic,4,Leo Cole,DEF,2026-10-24,Town 9,78,1,0,0,0,Suspended,Card suspension,1.65,home
+2026-12-26,home,Harbour Athletic,4,Leo Cole,DEF,2026-10-17,Town 10,90,1,0,0,1,Suspended,Card suspension,1.65,away
+2026-12-26,home,Harbour Athletic,5,Noah West,DEF,2026-12-19,Town 1,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,5,Noah West,DEF,2026-12-12,Town 2,17,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,5,Noah West,DEF,2026-12-05,Town 3,82,1,0,0,1,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,5,Noah West,DEF,2026-11-28,Town 4,78,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,5,Noah West,DEF,2026-11-21,Town 5,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,5,Noah West,DEF,2026-11-14,Town 6,86,1,0,0,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,5,Noah West,DEF,2026-11-07,Town 7,82,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,5,Noah West,DEF,2026-10-31,Town 8,78,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,5,Noah West,DEF,2026-10-24,Town 9,90,1,0,0,1,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,5,Noah West,DEF,2026-10-17,Town 10,86,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,6,Milo Hart,MID,2026-12-19,Town 1,86,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,6,Milo Hart,MID,2026-12-12,Town 2,82,1,0,1,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,6,Milo Hart,MID,2026-12-05,Town 3,78,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,6,Milo Hart,MID,2026-11-28,Town 4,90,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,6,Milo Hart,MID,2026-11-21,Town 5,86,1,0,0,1,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,6,Milo Hart,MID,2026-11-14,Town 6,82,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,6,Milo Hart,MID,2026-11-07,Town 7,78,1,0,1,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,6,Milo Hart,MID,2026-10-31,Town 8,90,1,0,0,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,6,Milo Hart,MID,2026-10-24,Town 9,86,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,6,Milo Hart,MID,2026-10-17,Town 10,82,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,7,Sam Neri,MID,2026-12-19,Town 1,82,1,0,0,1,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,7,Sam Neri,MID,2026-12-12,Town 2,78,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,7,Sam Neri,MID,2026-12-05,Town 3,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,7,Sam Neri,MID,2026-11-28,Town 4,86,1,0,1,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,7,Sam Neri,MID,2026-11-21,Town 5,82,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,7,Sam Neri,MID,2026-11-14,Town 6,78,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,7,Sam Neri,MID,2026-11-07,Town 7,90,1,0,0,1,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,7,Sam Neri,MID,2026-10-31,Town 8,86,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,7,Sam Neri,MID,2026-10-24,Town 9,82,1,0,1,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,7,Sam Neri,MID,2026-10-17,Town 10,78,1,0,0,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,8,Kai Ward,MID,2026-12-19,Town 1,78,1,0,1,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,8,Kai Ward,MID,2026-12-12,Town 2,90,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,8,Kai Ward,MID,2026-12-05,Town 3,86,1,0,0,1,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,8,Kai Ward,MID,2026-11-28,Town 4,82,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,8,Kai Ward,MID,2026-11-21,Town 5,78,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,8,Kai Ward,MID,2026-11-14,Town 6,90,1,0,1,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,8,Kai Ward,MID,2026-11-07,Town 7,86,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,8,Kai Ward,MID,2026-10-31,Town 8,82,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,8,Kai Ward,MID,2026-10-24,Town 9,78,1,0,0,1,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,8,Kai Ward,MID,2026-10-17,Town 10,90,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,9,Jonah Moss,FWD,2026-12-19,Town 1,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,9,Jonah Moss,FWD,2026-12-12,Town 2,86,1,1,0,3,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,9,Jonah Moss,FWD,2026-12-05,Town 3,82,1,1,0,2,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,9,Jonah Moss,FWD,2026-11-28,Town 4,78,1,0,0,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,9,Jonah Moss,FWD,2026-11-21,Town 5,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,9,Jonah Moss,FWD,2026-11-14,Town 6,86,1,1,0,3,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,9,Jonah Moss,FWD,2026-11-07,Town 7,82,1,1,0,2,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,9,Jonah Moss,FWD,2026-10-31,Town 8,78,1,0,0,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,9,Jonah Moss,FWD,2026-10-24,Town 9,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,9,Jonah Moss,FWD,2026-10-17,Town 10,86,1,1,0,3,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,10,Arlo Day,FWD,2026-12-19,Town 1,86,1,1,0,1,Injured,Ankle injury,1.65,home
+2026-12-26,home,Harbour Athletic,10,Arlo Day,FWD,2026-12-12,Town 2,82,1,0,0,0,Injured,Ankle injury,1.65,away
+2026-12-26,home,Harbour Athletic,10,Arlo Day,FWD,2026-12-05,Town 3,78,1,0,0,3,Injured,Ankle injury,1.65,home
+2026-12-26,home,Harbour Athletic,10,Arlo Day,FWD,2026-11-28,Town 4,90,1,0,0,2,Injured,Ankle injury,1.65,away
+2026-12-26,home,Harbour Athletic,10,Arlo Day,FWD,2026-11-21,Town 5,86,1,1,0,1,Injured,Ankle injury,1.65,home
+2026-12-26,home,Harbour Athletic,10,Arlo Day,FWD,2026-11-14,Town 6,82,1,0,0,0,Injured,Ankle injury,1.65,away
+2026-12-26,home,Harbour Athletic,10,Arlo Day,FWD,2026-11-07,Town 7,78,1,0,0,3,Injured,Ankle injury,1.65,home
+2026-12-26,home,Harbour Athletic,10,Arlo Day,FWD,2026-10-31,Town 8,90,1,0,0,2,Injured,Ankle injury,1.65,away
+2026-12-26,home,Harbour Athletic,10,Arlo Day,FWD,2026-10-24,Town 9,86,1,1,0,1,Injured,Ankle injury,1.65,home
+2026-12-26,home,Harbour Athletic,10,Arlo Day,FWD,2026-10-17,Town 10,82,1,0,0,0,Injured,Ankle injury,1.65,away
+2026-12-26,home,Harbour Athletic,11,Eli Brooks,FWD,2026-12-19,Town 1,82,1,1,0,2,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,11,Eli Brooks,FWD,2026-12-12,Town 2,78,1,0,0,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,11,Eli Brooks,FWD,2026-12-05,Town 3,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,11,Eli Brooks,FWD,2026-11-28,Town 4,86,1,1,0,3,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,11,Eli Brooks,FWD,2026-11-21,Town 5,82,1,1,0,2,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,11,Eli Brooks,FWD,2026-11-14,Town 6,78,1,0,0,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,11,Eli Brooks,FWD,2026-11-07,Town 7,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,11,Eli Brooks,FWD,2026-10-31,Town 8,86,1,1,0,3,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,11,Eli Brooks,FWD,2026-10-24,Town 9,82,1,1,0,2,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,11,Eli Brooks,FWD,2026-10-17,Town 10,78,1,0,0,1,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,12,Ben Jules,GK,2026-12-19,Town 1,78,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,12,Ben Jules,GK,2026-12-05,Town 3,25,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,12,Ben Jules,GK,2026-11-28,Town 4,26,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,12,Ben Jules,GK,2026-11-14,Town 6,28,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,12,Ben Jules,GK,2026-11-07,Town 7,29,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,12,Ben Jules,GK,2026-10-24,Town 9,78,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,12,Ben Jules,GK,2026-10-17,Town 10,14,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,13,Nico Sol,DEF,2026-12-12,Town 2,25,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,13,Nico Sol,DEF,2026-12-05,Town 3,26,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,13,Nico Sol,DEF,2026-11-21,Town 5,90,1,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,13,Nico Sol,DEF,2026-11-14,Town 6,29,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,13,Nico Sol,DEF,2026-10-31,Town 8,13,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,13,Nico Sol,DEF,2026-10-24,Town 9,14,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,14,Mateo Rose,DEF,2026-12-19,Town 1,25,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,14,Mateo Rose,DEF,2026-12-12,Town 2,82,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,14,Mateo Rose,DEF,2026-11-28,Town 4,28,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,14,Mateo Rose,DEF,2026-11-21,Town 5,29,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,14,Mateo Rose,DEF,2026-11-07,Town 7,13,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,14,Mateo Rose,DEF,2026-10-31,Town 8,90,1,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,14,Mateo Rose,DEF,2026-10-17,Town 10,16,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,15,Ivo King,MID,2026-12-19,Town 1,26,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,15,Ivo King,MID,2026-12-05,Town 3,28,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,15,Ivo King,MID,2026-11-28,Town 4,29,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,15,Ivo King,MID,2026-11-14,Town 6,13,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,15,Ivo King,MID,2026-11-07,Town 7,14,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,15,Ivo King,MID,2026-10-24,Town 9,16,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,15,Ivo King,MID,2026-10-17,Town 10,17,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,16,Ray Hale,MID,2026-12-12,Town 2,28,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,16,Ray Hale,MID,2026-12-05,Town 3,29,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,16,Ray Hale,MID,2026-11-21,Town 5,13,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,16,Ray Hale,MID,2026-11-14,Town 6,14,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,16,Ray Hale,MID,2026-10-31,Town 8,16,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,16,Ray Hale,MID,2026-10-24,Town 9,17,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,17,Alex Wolfe,FWD,2026-12-19,Town 1,28,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,17,Alex Wolfe,FWD,2026-12-12,Town 2,29,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,17,Alex Wolfe,FWD,2026-11-28,Town 4,13,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,17,Alex Wolfe,FWD,2026-11-21,Town 5,14,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,17,Alex Wolfe,FWD,2026-11-07,Town 7,16,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,17,Alex Wolfe,FWD,2026-10-31,Town 8,17,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,17,Alex Wolfe,FWD,2026-10-17,Town 10,19,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,18,Owen March,FWD,2026-12-19,Town 1,29,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,18,Owen March,FWD,2026-12-05,Town 3,13,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,18,Owen March,FWD,2026-11-28,Town 4,14,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,18,Owen March,FWD,2026-11-14,Town 6,16,0,0,0,0,Available,,1.65,away
+2026-12-26,home,Harbour Athletic,18,Owen March,FWD,2026-11-07,Town 7,17,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,18,Owen March,FWD,2026-10-24,Town 9,19,0,0,0,0,Available,,1.65,home
+2026-12-26,home,Harbour Athletic,18,Owen March,FWD,2026-10-17,Town 10,20,0,0,0,0,Available,,1.65,away
+2026-12-26,away,Oakfield City,101,Sol James,GK,2026-12-12,Town 2,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,101,Sol James,GK,2026-12-05,Town 3,82,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,101,Sol James,GK,2026-11-28,Town 4,78,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,101,Sol James,GK,2026-11-21,Town 5,90,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,101,Sol James,GK,2026-11-14,Town 6,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,101,Sol James,GK,2026-11-07,Town 7,82,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,101,Sol James,GK,2026-10-31,Town 8,78,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,101,Sol James,GK,2026-10-24,Town 9,20,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,101,Sol James,GK,2026-10-17,Town 10,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,102,Ezra North,DEF,2026-12-19,Town 1,86,1,0,0,0,Injured,Muscle injury,1.24,away
+2026-12-26,away,Oakfield City,102,Ezra North,DEF,2026-12-12,Town 2,82,1,0,0,0,Injured,Muscle injury,1.24,home
+2026-12-26,away,Oakfield City,102,Ezra North,DEF,2026-12-05,Town 3,78,1,0,0,1,Injured,Muscle injury,1.24,away
+2026-12-26,away,Oakfield City,102,Ezra North,DEF,2026-11-28,Town 4,90,1,0,0,0,Injured,Muscle injury,1.24,home
+2026-12-26,away,Oakfield City,102,Ezra North,DEF,2026-11-21,Town 5,86,1,0,0,0,Injured,Muscle injury,1.24,away
+2026-12-26,away,Oakfield City,102,Ezra North,DEF,2026-11-14,Town 6,82,1,0,0,1,Injured,Muscle injury,1.24,home
+2026-12-26,away,Oakfield City,102,Ezra North,DEF,2026-11-07,Town 7,78,1,0,0,0,Injured,Muscle injury,1.24,away
+2026-12-26,away,Oakfield City,102,Ezra North,DEF,2026-10-31,Town 8,90,1,0,0,0,Injured,Muscle injury,1.24,home
+2026-12-26,away,Oakfield City,102,Ezra North,DEF,2026-10-24,Town 9,86,1,0,0,1,Injured,Muscle injury,1.24,away
+2026-12-26,away,Oakfield City,102,Ezra North,DEF,2026-10-17,Town 10,82,1,0,0,0,Injured,Muscle injury,1.24,home
+2026-12-26,away,Oakfield City,103,Amir Lane,DEF,2026-12-19,Town 1,82,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,103,Amir Lane,DEF,2026-12-12,Town 2,78,1,0,0,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,103,Amir Lane,DEF,2026-12-05,Town 3,90,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,103,Amir Lane,DEF,2026-11-28,Town 4,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,103,Amir Lane,DEF,2026-11-21,Town 5,82,1,0,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,103,Amir Lane,DEF,2026-11-14,Town 6,78,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,103,Amir Lane,DEF,2026-11-07,Town 7,90,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,103,Amir Lane,DEF,2026-10-31,Town 8,86,1,0,0,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,103,Amir Lane,DEF,2026-10-24,Town 9,82,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,103,Amir Lane,DEF,2026-10-17,Town 10,78,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,104,Luca Ross,DEF,2026-12-19,Town 1,78,1,0,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,104,Luca Ross,DEF,2026-12-12,Town 2,90,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,104,Luca Ross,DEF,2026-12-05,Town 3,86,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,104,Luca Ross,DEF,2026-11-28,Town 4,82,1,0,0,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,104,Luca Ross,DEF,2026-11-21,Town 5,78,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,104,Luca Ross,DEF,2026-11-14,Town 6,90,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,104,Luca Ross,DEF,2026-11-07,Town 7,86,1,0,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,104,Luca Ross,DEF,2026-10-31,Town 8,22,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,104,Luca Ross,DEF,2026-10-24,Town 9,78,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,104,Luca Ross,DEF,2026-10-17,Town 10,90,1,0,0,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,105,Ari Gale,DEF,2026-12-19,Town 1,90,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,105,Ari Gale,DEF,2026-12-12,Town 2,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,105,Ari Gale,DEF,2026-12-05,Town 3,82,1,0,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,105,Ari Gale,DEF,2026-11-28,Town 4,78,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,105,Ari Gale,DEF,2026-11-21,Town 5,20,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,105,Ari Gale,DEF,2026-11-14,Town 6,86,1,0,0,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,105,Ari Gale,DEF,2026-11-07,Town 7,82,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,105,Ari Gale,DEF,2026-10-31,Town 8,78,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,105,Ari Gale,DEF,2026-10-24,Town 9,90,1,0,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,105,Ari Gale,DEF,2026-10-17,Town 10,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,106,Luis Penn,MID,2026-12-19,Town 1,86,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,106,Luis Penn,MID,2026-12-05,Town 3,78,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,106,Luis Penn,MID,2026-11-28,Town 4,90,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,106,Luis Penn,MID,2026-11-21,Town 5,86,1,0,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,106,Luis Penn,MID,2026-11-14,Town 6,82,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,106,Luis Penn,MID,2026-11-07,Town 7,78,1,0,1,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,106,Luis Penn,MID,2026-10-31,Town 8,90,1,0,0,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,106,Luis Penn,MID,2026-10-24,Town 9,86,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,106,Luis Penn,MID,2026-10-17,Town 10,82,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,107,Ivan Clark,MID,2026-12-19,Town 1,82,1,0,0,1,Doubtful,Late fitness test,1.24,away
+2026-12-26,away,Oakfield City,107,Ivan Clark,MID,2026-12-12,Town 2,78,1,0,0,0,Doubtful,Late fitness test,1.24,home
+2026-12-26,away,Oakfield City,107,Ivan Clark,MID,2026-12-05,Town 3,90,1,0,0,0,Doubtful,Late fitness test,1.24,away
+2026-12-26,away,Oakfield City,107,Ivan Clark,MID,2026-11-28,Town 4,86,1,0,1,1,Doubtful,Late fitness test,1.24,home
+2026-12-26,away,Oakfield City,107,Ivan Clark,MID,2026-11-21,Town 5,82,1,0,0,0,Doubtful,Late fitness test,1.24,away
+2026-12-26,away,Oakfield City,107,Ivan Clark,MID,2026-11-14,Town 6,78,1,0,0,0,Doubtful,Late fitness test,1.24,home
+2026-12-26,away,Oakfield City,107,Ivan Clark,MID,2026-11-07,Town 7,90,1,0,0,1,Doubtful,Late fitness test,1.24,away
+2026-12-26,away,Oakfield City,107,Ivan Clark,MID,2026-10-31,Town 8,86,1,0,0,0,Doubtful,Late fitness test,1.24,home
+2026-12-26,away,Oakfield City,107,Ivan Clark,MID,2026-10-24,Town 9,82,1,0,1,0,Doubtful,Late fitness test,1.24,away
+2026-12-26,away,Oakfield City,107,Ivan Clark,MID,2026-10-17,Town 10,78,1,0,0,1,Doubtful,Late fitness test,1.24,home
+2026-12-26,away,Oakfield City,108,Ted Stone,MID,2026-12-19,Town 1,78,1,0,1,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,108,Ted Stone,MID,2026-12-12,Town 2,90,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,108,Ted Stone,MID,2026-12-05,Town 3,86,1,0,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,108,Ted Stone,MID,2026-11-28,Town 4,82,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,108,Ted Stone,MID,2026-11-21,Town 5,78,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,108,Ted Stone,MID,2026-11-14,Town 6,90,1,0,1,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,108,Ted Stone,MID,2026-11-07,Town 7,86,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,108,Ted Stone,MID,2026-10-31,Town 8,82,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,108,Ted Stone,MID,2026-10-24,Town 9,78,1,0,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,108,Ted Stone,MID,2026-10-17,Town 10,90,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,109,Axel Hayes,FWD,2026-12-19,Town 1,90,1,1,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,109,Axel Hayes,FWD,2026-12-12,Town 2,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,109,Axel Hayes,FWD,2026-12-05,Town 3,82,1,0,0,3,Available,,1.24,away
+2026-12-26,away,Oakfield City,109,Axel Hayes,FWD,2026-11-28,Town 4,78,1,0,0,2,Available,,1.24,home
+2026-12-26,away,Oakfield City,109,Axel Hayes,FWD,2026-11-21,Town 5,90,1,1,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,109,Axel Hayes,FWD,2026-11-14,Town 6,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,109,Axel Hayes,FWD,2026-11-07,Town 7,82,1,0,0,3,Available,,1.24,away
+2026-12-26,away,Oakfield City,109,Axel Hayes,FWD,2026-10-31,Town 8,78,1,0,0,2,Available,,1.24,home
+2026-12-26,away,Oakfield City,109,Axel Hayes,FWD,2026-10-24,Town 9,90,1,1,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,109,Axel Hayes,FWD,2026-10-17,Town 10,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,110,Jules Scott,FWD,2026-12-19,Town 1,86,1,1,0,2,Available,,1.24,away
+2026-12-26,away,Oakfield City,110,Jules Scott,FWD,2026-12-12,Town 2,82,1,0,0,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,110,Jules Scott,FWD,2026-12-05,Town 3,78,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,110,Jules Scott,FWD,2026-11-28,Town 4,90,1,1,0,3,Available,,1.24,home
+2026-12-26,away,Oakfield City,110,Jules Scott,FWD,2026-11-21,Town 5,86,1,1,0,2,Available,,1.24,away
+2026-12-26,away,Oakfield City,110,Jules Scott,FWD,2026-11-14,Town 6,82,1,0,0,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,110,Jules Scott,FWD,2026-11-07,Town 7,78,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,110,Jules Scott,FWD,2026-10-31,Town 8,90,1,1,0,3,Available,,1.24,home
+2026-12-26,away,Oakfield City,110,Jules Scott,FWD,2026-10-24,Town 9,86,1,1,0,2,Available,,1.24,away
+2026-12-26,away,Oakfield City,110,Jules Scott,FWD,2026-10-17,Town 10,82,1,0,0,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,111,Paul Elliott,FWD,2026-12-19,Town 1,82,1,0,0,3,Available,,1.24,away
+2026-12-26,away,Oakfield City,111,Paul Elliott,FWD,2026-12-12,Town 2,78,1,0,0,2,Available,,1.24,home
+2026-12-26,away,Oakfield City,111,Paul Elliott,FWD,2026-12-05,Town 3,90,1,1,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,111,Paul Elliott,FWD,2026-11-28,Town 4,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,111,Paul Elliott,FWD,2026-11-21,Town 5,82,1,0,0,3,Available,,1.24,away
+2026-12-26,away,Oakfield City,111,Paul Elliott,FWD,2026-11-14,Town 6,78,1,0,0,2,Available,,1.24,home
+2026-12-26,away,Oakfield City,111,Paul Elliott,FWD,2026-11-07,Town 7,90,1,1,0,1,Available,,1.24,away
+2026-12-26,away,Oakfield City,111,Paul Elliott,FWD,2026-10-31,Town 8,86,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,111,Paul Elliott,FWD,2026-10-24,Town 9,82,1,0,0,3,Available,,1.24,away
+2026-12-26,away,Oakfield City,111,Paul Elliott,FWD,2026-10-17,Town 10,78,1,0,0,2,Available,,1.24,home
+2026-12-26,away,Oakfield City,112,Rafe Kane,GK,2026-12-19,Town 1,78,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,112,Rafe Kane,GK,2026-12-05,Town 3,25,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,112,Rafe Kane,GK,2026-11-28,Town 4,26,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,112,Rafe Kane,GK,2026-11-14,Town 6,28,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,112,Rafe Kane,GK,2026-11-07,Town 7,29,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,112,Rafe Kane,GK,2026-10-24,Town 9,78,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,112,Rafe Kane,GK,2026-10-17,Town 10,14,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,113,Omar Park,DEF,2026-12-12,Town 2,25,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,113,Omar Park,DEF,2026-12-05,Town 3,26,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,113,Omar Park,DEF,2026-11-21,Town 5,28,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,113,Omar Park,DEF,2026-11-14,Town 6,29,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,113,Omar Park,DEF,2026-10-31,Town 8,78,1,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,113,Omar Park,DEF,2026-10-24,Town 9,14,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,114,Evan Kelly,DEF,2026-12-19,Town 1,25,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,114,Evan Kelly,DEF,2026-12-12,Town 2,26,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,114,Evan Kelly,DEF,2026-11-28,Town 4,28,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,114,Evan Kelly,DEF,2026-11-21,Town 5,86,1,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,114,Evan Kelly,DEF,2026-11-07,Town 7,13,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,114,Evan Kelly,DEF,2026-10-31,Town 8,14,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,114,Evan Kelly,DEF,2026-10-17,Town 10,16,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,115,Dean Brooke,MID,2026-12-19,Town 1,26,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,115,Dean Brooke,MID,2026-12-12,Town 2,78,1,0,0,1,Available,,1.24,home
+2026-12-26,away,Oakfield City,115,Dean Brooke,MID,2026-12-05,Town 3,28,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,115,Dean Brooke,MID,2026-11-28,Town 4,29,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,115,Dean Brooke,MID,2026-11-14,Town 6,13,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,115,Dean Brooke,MID,2026-11-07,Town 7,14,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,115,Dean Brooke,MID,2026-10-24,Town 9,16,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,115,Dean Brooke,MID,2026-10-17,Town 10,17,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,116,Mika Tyler,MID,2026-12-12,Town 2,28,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,116,Mika Tyler,MID,2026-12-05,Town 3,29,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,116,Mika Tyler,MID,2026-11-21,Town 5,13,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,116,Mika Tyler,MID,2026-11-14,Town 6,14,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,116,Mika Tyler,MID,2026-10-31,Town 8,16,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,116,Mika Tyler,MID,2026-10-24,Town 9,17,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,117,Max Baker,FWD,2026-12-19,Town 1,28,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,117,Max Baker,FWD,2026-12-12,Town 2,29,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,117,Max Baker,FWD,2026-11-28,Town 4,13,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,117,Max Baker,FWD,2026-11-21,Town 5,14,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,117,Max Baker,FWD,2026-11-07,Town 7,16,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,117,Max Baker,FWD,2026-10-31,Town 8,17,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,117,Max Baker,FWD,2026-10-17,Town 10,19,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,118,Leo Banks,FWD,2026-12-19,Town 1,29,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,118,Leo Banks,FWD,2026-12-05,Town 3,13,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,118,Leo Banks,FWD,2026-11-28,Town 4,14,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,118,Leo Banks,FWD,2026-11-14,Town 6,16,0,0,0,0,Available,,1.24,home
+2026-12-26,away,Oakfield City,118,Leo Banks,FWD,2026-11-07,Town 7,17,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,118,Leo Banks,FWD,2026-10-24,Town 9,19,0,0,0,0,Available,,1.24,away
+2026-12-26,away,Oakfield City,118,Leo Banks,FWD,2026-10-17,Town 10,20,0,0,0,0,Available,,1.24,home
