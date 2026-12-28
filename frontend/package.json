@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "name": "formxi-live",
+  "version": "16.4.0",
+  "type": "module",
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node ../tests/check.mjs && node ../tests/live.test.mjs && node ../tests/models.test.mjs && node ../tests/season.test.mjs"
+  }
+}
