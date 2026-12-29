@@ -1,6 +1,5 @@
 "use client";
 
-import { Activity, ChartNoAxesCombined, Clock3, History, Info } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LEAGUE_IDS, LEAGUES, percent, score } from "@/lib/football";
@@ -61,7 +60,6 @@ export function ModelStats({ reports }: { reports: Reports }) {
         <section className="panel content">
           <div className="line">
             <h2>
-              <ChartNoAxesCombined />
               Forecast history
             </h2>
             <Select label="Scored league" value={league} set={(v) => setLeague(+v)} options={[0, ...LEAGUE_IDS].map((id) => [id, LEAGUES[id] || "All leagues"] as const)} />
@@ -98,7 +96,6 @@ export function ModelStats({ reports }: { reports: Reports }) {
         </section>
         <section className="panel content">
           <h2>
-            <History />
             Historical development
           </h2>
           <p>
@@ -108,7 +105,6 @@ export function ModelStats({ reports }: { reports: Reports }) {
         </section>
         <section className="panel content">
           <h2>
-            <Activity />
             Attack and defence test
           </h2>
           <p>{LEAGUES[league] || "All five leagues"} · 2023/24 and 2024/25 development seasons. Each team’s scoring and defending rates use only earlier match days, with more weight on recent opponents and results.</p>
@@ -117,14 +113,11 @@ export function ModelStats({ reports }: { reports: Reports }) {
             rows={metrics.map((m) => [m.method === "D1" ? "Daily D1" : "D1 + scoring rates", `${m.correct} / ${m.n}`, m.accuracy.toFixed(3) + "%", m.log_loss.toFixed(5), m.brier.toFixed(5)])}
           />
           <p>Across all leagues, the trial corrected 10 misses but lost 9 correct picks. The probability scores got slightly worse. D1 remains the default.</p>
-          <details>
-            <summary>Confidence &amp; coverage</summary>
-            <p>The trial reached 278/376 (73.94%) on its ≥70% subset. This covered 10.74% of games. D1 also got 278 right on those same games. Over all 3,502 matches the estimated accuracy difference was +0.029 percentage points, with a 95% block bootstrap interval from −0.118 to +0.159. The 2025/26 holdout and the live register were excluded.</p>
-          </details>
+          <h3>Confidence &amp; coverage</h3>
+          <p>The trial reached 278/376 (73.94%) on its ≥70% subset. This covered 10.74% of games. D1 also got 278 right on those same games. Over all 3,502 matches the estimated accuracy difference was +0.029 percentage points, with a 95% block bootstrap interval from −0.118 to +0.159. The 2025/26 holdout and the live register were excluded.</p>
         </section>
         <section className="panel content">
           <h2>
-            <Clock3 />
             How often should ratings update?
           </h2>
           <p>
@@ -137,14 +130,11 @@ export function ModelStats({ reports }: { reports: Reports }) {
           <p>
             In this sample, blending corrected {rules.gains} daily misses and lost {rules.losses} correct picks. Across all five leagues the blend cost nine correct picks, so it stays out of the forecast register.
           </p>
-          <details>
-            <summary>Confidence &amp; uncertainty</summary>
-            <p>Across all leagues, the estimated change was −0.26 percentage points. The 95% interval was −0.44 to −0.06 points from 10,000 paired resamples of 37-day periods within each season. The blend’s ≥70% subset covered 362 of 3,502 fixtures (10.34%). Both daily and blended predictions got 267 of those 362 right (73.76%). This is a development comparison only.</p>
-          </details>
+          <h3>Confidence &amp; uncertainty</h3>
+          <p>Across all leagues, the estimated change was −0.26 percentage points. The 95% interval was −0.44 to −0.06 points from 10,000 paired resamples of 37-day periods within each season. The blend’s ≥70% subset covered 362 of 3,502 fixtures (10.34%). Both daily and blended predictions got 267 of those 362 right (73.76%). This is a development comparison only.</p>
         </section>
         <section className="panel content">
           <h2>
-            <Info />
             Method &amp; data
           </h2>
           <p>The three models’ forecasts for 260 fixtures were locked on 25 December 2026 at 23:04 UTC. This forecast window runs from 26 December through 31 January. D1 tracks changes in team strength. Ratings is a separate challenger. V13 models scorelines and supplies the extra goal estimates. Each model picks its highest-probability outcome. Lower log loss and Brier scores reward better probability estimates.</p>

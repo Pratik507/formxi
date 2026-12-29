@@ -1,5 +1,6 @@
 import "server-only";
-import { db } from "./db";
+import snapshot from "@/data/snapshot.json";
+import { db, hasDatabase } from "./db";
 import { isoDay, LEAGUE_ZONES, normalise } from "./football";
 import { COMPETITIONS, COMPETITION_IDS, isMatchId } from "./competitions";
 import type { Incident, LiveMatch, MatchDetail, Player, Roster } from "./types";
@@ -80,14 +81,22 @@ function parseList(payload: Raw, liveOnly: boolean, now = Date.now()): LiveMatch
   );
 }
 
+async function lookups() {
+  if (!hasDatabase()) {
+    const fixtures = snapshot.games.map((g) => ({ ...g, league_id: g.league, kickoff: g.start ? new Date(g.start) : null }));
+    return [snapshot.aliases, fixtures] as const;
+  }
+  const [{ data: aliases }, { data: fixtures }] = await Promise.all([
+    db().from("team_aliases").select("league_id, alias, club").throwOnError(),
+    db().from("fixtures").select("id, league_id, date:match_date, kickoff, home, away").throwOnError(),
+  ]);
+  return [aliases!, fixtures!.map((f) => ({ ...f, kickoff: f.kickoff ? new Date(f.kickoff) : null }))] as const;
+}
+
 /** Attach the forecast fixture each live match corresponds to, if there is exactly one. */
 async function link<T extends LiveMatch>(matches: T[]): Promise<T[]> {
   if (!matches.some((m) => m.lg && LEAGUE_ZONES[m.lg])) return matches;
-  const sql = db();
-  const [aliasRows, fixtures] = await Promise.all([
-    sql`select league_id, alias, club from team_aliases`,
-    sql`select id, league_id, match_date::text as date, kickoff, home, away from fixtures`,
-  ]);
+  const [aliasRows, fixtures] = await lookups();
   const aliases = new Map(aliasRows.map((a) => [`${a.league_id}|${a.alias}`, a.club as string]));
   return matches.map((m) => {
     if (!m.lg || !LEAGUE_ZONES[m.lg]) return m;

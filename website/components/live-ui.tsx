@@ -1,6 +1,6 @@
 "use client";
 
-import { RefreshCw, Shield } from "lucide-react";
+import { ArrowUpRight, RefreshCw, Shield } from "lucide-react";
 import { useEffect, useState } from "react";
 import { formatDate } from "@/lib/football";
 import type { LiveMatch } from "@/lib/types";
@@ -56,7 +56,10 @@ export const statusText = (m: LiveMatch) => (m.finished ? "FT" : m.live ? minute
 export function Credit() {
   return (
     <a className="livecredit" href="https://sportscore.com/" target="_blank" rel="noreferrer nofollow">
-      Powered by SportScore
+      <span>
+        Powered by <b>SportScore</b>
+      </span>
+      <ArrowUpRight size={14} />
     </a>
   );
 }

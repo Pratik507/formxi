@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowLeftRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LEAGUES } from "@/lib/football";
@@ -37,7 +36,6 @@ export function TeamCompare({ home, away }: { home?: string; away?: string }) {
       <section className="panel content teams">
         <div className="line">
           <h2>
-            <ArrowLeftRight />
             Compare teams
           </h2>
           <Select label="Venue" value={venue} set={setVenue} options={[["0", "All venues"], ["1", "Home only"], ["2", "Away only"]]} />
@@ -48,6 +46,7 @@ export function TeamCompare({ home, away }: { home?: string; away?: string }) {
               <Kit name={team} size={82} />
               <Select
                 label={"Team " + (i + 1)}
+                search={{ placeholder: "Search teams", current: team }}
                 value={team}
                 set={(v) => choose(i, v)}
                 options={Object.keys(clubs)

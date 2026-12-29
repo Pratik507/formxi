@@ -2,25 +2,21 @@
 
 Next.js App Router version of the static site in the repository root, with a Postgres backend meant for Supabase.
 
-## Move the data into Supabase
+## Run without a database
 
-1. Create an empty Supabase project.
-2. Load `supabase/dump.sql`, either by pasting it into the SQL Editor or with
-   `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/dump.sql`.
-3. Copy `.env.example` to `.env.local` and set `DATABASE_URL` to your connection string.
+`npm install && npm run dev`. Without the Supabase keys the app serves the copy of the data in `data/snapshot.json`.
+Live scores still work; full-time results are not fetched or saved.
+
+## Set up the database (Supabase free tier)
+
+1. Create a project at supabase.com.
+2. In the SQL Editor, paste all of `supabase/dump.sql` and run it once.
+3. Copy `.env.example` to `.env` and fill in the project URL, publishable key and secret key
+   (**Project Settings → API Keys**). The secret key is used only on the server.
 4. `npm install && npm run dev`, then open http://localhost:3000.
 
-On Vercel, set the project's Root Directory to `website` and add `DATABASE_URL`.
-
-## Run without Supabase
-
-In one terminal run `npm run db:local` (an in-memory Postgres loaded from the dump).
-In another, set these two variables and run `npm run dev`:
-
-```
-DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres
-DATABASE_POOL_SIZE=1
-```
+Free projects are paused after about a week without activity; resume them from the dashboard.
+On Vercel, set the project's Root Directory to `website` and add the three variables from `.env.example`.
 
 ## Layout
 
@@ -39,6 +35,6 @@ DATABASE_POOL_SIZE=1
 - Sections have real URLs. Old `#live` links redirect.
 - Saved matches and time zone are still stored in the browser. There are no user accounts.
 - Every table has row level security on with no policies, so Supabase's public API keys cannot access them.
-  The app uses the direct connection string. Keep it server-side.
+  The app uses the secret key, only on the server.
 
 Forecasts are data only. Model training is not part of this repository.

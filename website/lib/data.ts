@@ -1,68 +1,82 @@
 import "server-only";
-import { db } from "./db";
+import snapshotJson from "@/data/snapshot.json";
+import { db, hasDatabase } from "./db";
 import type { Club, Dataset, Game, Reports, Results } from "./types";
 
+const snapshot = snapshotJson as unknown as Dataset & { reports: Reports };
+
 export async function getGames(): Promise<Game[]> {
-  const sql = db();
-  const rows = await sql`
-    select f.id, f.league_id, f.match_date::text as date, f.kickoff, f.home, f.away, f.reference_url,
-           array[d1.p_home, d1.p_draw, d1.p_away] as d1,
-           array[tr.p_home, tr.p_draw, tr.p_away] as trial,
-           array[v.p_home, v.p_draw, v.p_away] as v13,
-           g.xg_home, g.xg_away, g.btts_pct, g.lines, g.top_scores
-    from fixtures f
-    join predictions d1 on d1.fixture_id = f.id and d1.model = 'd1'
-    join predictions tr on tr.fixture_id = f.id and tr.model = 'trial'
-    join predictions v on v.fixture_id = f.id and v.model = 'v13'
-    join goal_forecasts g on g.fixture_id = f.id
-    order by f.position`;
-  return rows.map((r) => ({
-    id: r.id,
-    league: r.league_id,
-    date: r.date,
-    start: r.kickoff ? r.kickoff.getTime() : null,
-    home: r.home,
-    away: r.away,
-    reference: r.reference_url,
-    d1: r.d1,
-    trial: r.trial,
-    v13: r.v13,
-    xg: [r.xg_home, r.xg_away],
-    btts: r.btts_pct,
-    lines: r.lines,
-    top: r.top_scores,
-  }));
+  if (!hasDatabase()) return snapshot.games;
+  const { data } = await db()
+    .from("fixtures")
+    .select(
+      "id, league_id, match_date, kickoff, home, away, reference_url, predictions(model, p_home, p_draw, p_away), goal_forecasts(xg_home, xg_away, btts_pct, lines, top_scores)",
+    )
+    .order("position")
+    .throwOnError();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped client, shape fixed by the select above
+  return (data as any[]).flatMap((r) => {
+    const odds = Object.fromEntries(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (r.predictions as any[]).map((p) => [p.model, [p.p_home, p.p_draw, p.p_away]]),
+    );
+    const g = r.goal_forecasts;
+    // Only fixtures with all three models and a goal forecast are shown.
+    if (!odds.d1 || !odds.trial || !odds.v13 || !g) return [];
+    return {
+      id: r.id,
+      league: r.league_id,
+      date: r.match_date,
+      start: r.kickoff ? Date.parse(r.kickoff) : null,
+      home: r.home,
+      away: r.away,
+      reference: r.reference_url,
+      d1: odds.d1,
+      trial: odds.trial,
+      v13: odds.v13,
+      xg: [g.xg_home, g.xg_away],
+      btts: g.btts_pct,
+      lines: g.lines,
+      top: g.top_scores,
+    };
+  });
 }
 
 export async function getClubs(): Promise<Record<string, Club>> {
-  const sql = db();
-  const rows = await sql`
-    select c.name, c.league_id, c.kit, f.form, f.goals_for, f.goals_against, f.both_scored, f.clean_sheets
-    from clubs c join club_form f on f.club = c.name
-    order by c.name, f.venue`;
-  const clubs: Record<string, Club> = {};
-  for (const r of rows) {
-    clubs[r.name] ??= { league: r.league_id, kit: r.kit, views: [] };
-    clubs[r.name].views.push({ form: r.form, gf: r.goals_for, ga: r.goals_against, btts: r.both_scored, cs: r.clean_sheets });
-  }
-  return clubs;
+  if (!hasDatabase()) return snapshot.clubs;
+  const { data } = await db()
+    .from("clubs")
+    .select("name, league_id, kit, club_form(venue, form, goals_for, goals_against, both_scored, clean_sheets)")
+    .order("name")
+    .order("venue", { referencedTable: "club_form" })
+    .throwOnError();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return Object.fromEntries((data as any[]).map((c) => [
+    c.name,
+    {
+      league: c.league_id,
+      kit: c.kit,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      views: (c.club_form as any[]).map((f) => ({ form: f.form, gf: f.goals_for, ga: f.goals_against, btts: f.both_scored, cs: f.clean_sheets })),
+    },
+  ]));
 }
 
 export async function getResults(): Promise<Results> {
-  const sql = db();
-  const rows = await sql`select * from results`;
+  if (!hasDatabase()) return snapshot.results;
+  const { data } = await db().from("results").select("*").throwOnError();
   return Object.fromEntries(
-    rows.map((r) => [r.fixture_id, { home: r.home_goals, away: r.away_goals, observed: r.observed_at.getTime(), source: r.source_url }]),
+    data!.map((r) => [r.fixture_id, { home: r.home_goals, away: r.away_goals, observed: Date.parse(r.observed_at), source: r.source_url }]),
   );
 }
 
 export async function getDataset(): Promise<Dataset> {
   const [games, clubs, results] = await Promise.all([getGames(), getClubs(), getResults()]);
-  return { games, clubs, results };
+  return { games, clubs, results, sample: !hasDatabase() };
 }
 
 export async function getReports(): Promise<Reports> {
-  const sql = db();
-  const rows = await sql`select key, data from reports where key in ('backtest', 'experiments')`;
-  return Object.fromEntries(rows.map((r) => [r.key, r.data])) as Reports;
+  if (!hasDatabase()) return snapshot.reports;
+  const { data } = await db().from("reports").select("key, data").in("key", ["backtest", "experiments"]).throwOnError();
+  return Object.fromEntries(data!.map((r) => [r.key, r.data])) as Reports;
 }

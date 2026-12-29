@@ -18,6 +18,25 @@ export const TIME_ZONES: [string, string][] = [
   ["America/New_York", "New York"],
 ];
 
+const FEATURED = new Map(TIME_ZONES);
+export const zoneName = (zone: string) => FEATURED.get(zone) ?? zone.split("/").pop()!.replaceAll("_", " ");
+
+/** The five featured zones first, then every zone the browser knows. */
+export function allZones(): [string, string][] {
+  const offset = (zone: string) => new Intl.DateTimeFormat("en-GB", { timeZone: zone, timeZoneName: "shortOffset" }).formatToParts(Date.now()).find((p) => p.type === "timeZoneName")?.value ?? "";
+  const rest = Intl.supportedValuesOf("timeZone").filter((z) => !FEATURED.has(z) && z !== "Asia/Calcutta");
+  return [...FEATURED.keys(), ...rest].map((z) => [z, `${FEATURED.get(z) ?? z.replaceAll("_", " ")} (${offset(z)})`]);
+}
+
+export function isZone(zone: string) {
+  try {
+    new Intl.DateTimeFormat("en-GB", { timeZone: zone });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export const normalise = (s: string) =>
   s
     .toLowerCase()

@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { isMatchId } from "@/lib/competitions";
+import { isZone } from "@/lib/football";
 import type { Dataset, Results } from "@/lib/types";
 
 type App = Omit<Dataset, "results"> & {
@@ -14,6 +15,7 @@ type App = Omit<Dataset, "results"> & {
   toggleSaved: (id: string) => void;
   notice: string;
   resultsNote: string;
+  sample: boolean;
 };
 
 const Context = createContext<App | null>(null);
@@ -53,7 +55,7 @@ export function AppProvider({ dataset, renderedAt, zones, children }: { dataset:
     read();
     try {
       const stored = localStorage.getItem(ZONE_KEY);
-      if (stored && zones.includes(stored)) setZoneState(stored);
+      if (stored && isZone(stored)) setZoneState(stored);
     } catch {}
     const onStorage = (e: StorageEvent) => {
       if (e.key === SAVED_KEY || e.key === null) read();
@@ -112,7 +114,7 @@ export function AppProvider({ dataset, renderedAt, zones, children }: { dataset:
   }
 
   return (
-    <Context.Provider value={{ games: dataset.games, clubs: dataset.clubs, results, now, zone, setZone, saved, toggleSaved, notice, resultsNote }}>
+    <Context.Provider value={{ games: dataset.games, clubs: dataset.clubs, results, now, zone, setZone, saved, toggleSaved, notice, resultsNote, sample: !!dataset.sample }}>
       {children}
     </Context.Provider>
   );

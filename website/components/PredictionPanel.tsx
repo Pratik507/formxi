@@ -1,10 +1,11 @@
 "use client";
 
-import { Activity, ChartColumn, ChartPie, Check, ChevronRight, Target, X } from "lucide-react";
+import { Check, ChevronRight, Target, X } from "lucide-react";
 import { useState } from "react";
 import { outcomeIndex, percent, pickIndex } from "@/lib/football";
 import type { Game, GoalMarket, Model, Result } from "@/lib/types";
 import { useApp } from "./AppProvider";
+import { Odds } from "./Odds";
 import { Kit, Select, TeamForm } from "./ui";
 
 const MARKETS: [GoalMarket, string][] = [
@@ -21,7 +22,6 @@ export function PredictionPanel({ game, result, tab, inspect }: { game: Game; re
   const { clubs } = useApp();
   const [model, setModel] = useState<Model>("d1");
   const [market, setMarket] = useState<GoalMarket>("match");
-  const [line, setLine] = useState(2);
   const probabilities = game[model];
   const choice = pickIndex(probabilities);
   const correct = result && choice === outcomeIndex(result);
@@ -32,26 +32,12 @@ export function PredictionPanel({ game, result, tab, inspect }: { game: Game; re
       <section className="panel prediction">
         <div className="line">
           <h2>
-            <ChartPie />
             Win probability
           </h2>
           <Select label="Prediction model" value={model} set={(v) => setModel(v as Model)} options={[["d1", "D1"], ["trial", "Ratings"], ["v13", "V13"]]} />
         </div>
-        <div className="prob">
-          {probabilities.map((p, i) => (
-            <div key={i}>
-              <span>
-                <i className={"dot c" + i} />
-                {OUTCOMES[i]}
-              </span>
-              <b>{percent(p)}</b>
-            </div>
-          ))}
-        </div>
-        <div className="split" aria-label="Home, draw, away">
-          {probabilities.map((p, i) => (
-            <i key={i} className={"c" + i} style={{ width: p * 100 + "%" }} />
-          ))}
+        <div className="bigodds">
+          <Odds p={probabilities} pick={choice} actual={result ? outcomeIndex(result) : -1} digits={1} />
         </div>
         <div className="pick">
           <div>
@@ -77,7 +63,6 @@ export function PredictionPanel({ game, result, tab, inspect }: { game: Game; re
       <section className="panel recent">
         <div className="line">
           <h2>
-            <Activity />
             Recent form
           </h2>
           <small>Last 10</small>
@@ -99,7 +84,6 @@ export function PredictionPanel({ game, result, tab, inspect }: { game: Game; re
       <section className="panel goals">
         <div className="line">
           <h2>
-            <ChartColumn />
             Goal forecast
           </h2>
           <small>V13</small>
@@ -122,56 +106,48 @@ export function PredictionPanel({ game, result, tab, inspect }: { game: Game; re
           <span>Over 2.5 goals</span>
           <b>{game.lines.match[2].toFixed(1)}%</b>
         </div>
-        <details>
-          <summary>More predictions</summary>
-          <div className="tools">
-            <Select
-              label="Goal market"
-              options={MARKETS}
-              value={market}
-              set={(v) => {
-                setMarket(v as GoalMarket);
-                setLine(v === "match" ? 2 : 0);
-              }}
-            />
-            <Select label="Goal threshold" value={line} set={(v) => setLine(+v)} options={game.lines[market].map((_, i) => [i, i + 0.5] as const)} />
+        <h3>Over and under</h3>
+        <Select
+          label="Goal market"
+          options={MARKETS}
+          value={market}
+          set={(v) => setMarket(v as GoalMarket)}
+        />
+        <table className="lines">
+          <thead>
+            <tr>
+              <th>Goals</th>
+              <th>Over</th>
+              <th>Under</th>
+            </tr>
+          </thead>
+          <tbody>
+            {game.lines[market].map((over, i) => (
+              <tr key={i}>
+                <td>{i + 0.5}</td>
+                <td>{over.toFixed(1)}%</td>
+                <td>{(100 - over).toFixed(1)}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <h3>Likely scorelines</h3>
+        {game.top.map(([home, away, pct]) => (
+          <div key={`${home}-${away}`} className="line stat">
+            <span>
+              {home} – {away}
+            </span>
+            <b>{pct.toFixed(1)}%</b>
           </div>
-          <div className="line stat">
-            <span>Over {line + 0.5}</span>
-            <b>{game.lines[market][line].toFixed(1)}%</b>
+        ))}
+        <h3>Double chance · {model === "trial" ? "Ratings" : model.toUpperCase()}</h3>
+        {["Draw or away", "Home or away", "Home or draw"].map((name, i) => (
+          <div key={name} className="line stat">
+            <span>{name}</span>
+            <b>{percent(1 - probabilities[i])}</b>
           </div>
-          <div className="line stat">
-            <span>Under {line + 0.5}</span>
-            <b>{(100 - game.lines[market][line]).toFixed(1)}%</b>
-          </div>
-          <h3>Likely scorelines</h3>
-          {game.top.map(([home, away, pct]) => (
-            <div key={`${home}-${away}`} className="line stat">
-              <span>
-                {home} – {away}
-              </span>
-              <b>{pct.toFixed(1)}%</b>
-            </div>
-          ))}
-          <h3>Double chance · {model === "trial" ? "Ratings" : model.toUpperCase()}</h3>
-          {["Draw or away", "Home or away", "Home or draw"].map((name, i) => (
-            <div key={name} className="line stat">
-              <span>{name}</span>
-              <b>{percent(1 - probabilities[i])}</b>
-            </div>
-          ))}
-        </details>
+        ))}
       </section>
-      <p className="note">
-        Form and goal estimates use data through 25 Dec 2026.{" "}
-        {game.reference ? (
-          <a target="_blank" rel="noreferrer" href={game.reference}>
-            Match source
-          </a>
-        ) : (
-          "Dates are provisional."
-        )}
-      </p>
     </aside>
   );
 }

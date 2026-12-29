@@ -8,6 +8,7 @@ import { isoDay, kickoffTime, LEAGUES, normalise } from "@/lib/football";
 import type { LiveMatch } from "@/lib/types";
 import { useApp } from "./AppProvider";
 import { Credit, Freshness, Logo, scoreText, statusText, useFeed } from "./live-ui";
+import { DatePicker, ScrollMore } from "./controls";
 import { MatchDetails } from "./MatchDetails";
 import { PageTitle, SearchBox, Select, ZoneSelect } from "./ui";
 
@@ -134,15 +135,13 @@ export function LiveBoard() {
                   }}
                   options={COMPETITION_IDS.map((c) => [c, COMPETITIONS[c].name] as const)}
                 />
-                <input
-                  aria-label="Fixture date in UTC"
-                  type="date"
+                <DatePicker
+                  label="Fixture date in UTC"
                   value={date}
-                  onChange={(e) => {
-                    if (e.target.value) {
-                      setDate(e.target.value);
-                      close();
-                    }
+                  today={today}
+                  set={(day) => {
+                    setDate(day);
+                    close();
                   }}
                 />
               </div>
@@ -194,11 +193,7 @@ export function LiveBoard() {
           {list.length ? (
             <div className="fxlist">
               <FixtureList items={list.slice(0, count)} selected={selected} onPick={pick} zone={zone} error={feed.error} />
-              {list.length > count && (
-                <button className="more" onClick={() => setCount((n) => n + 35)}>
-                  Show more matches · {list.length - count} remaining
-                </button>
-              )}
+              {list.length > count && <ScrollMore count={count} onReach={() => setCount((n) => n + 35)} />}
             </div>
           ) : (
             <div className="empty">

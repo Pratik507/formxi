@@ -109,7 +109,7 @@ function Lineups({ m }: { m: MatchDetail }) {
         <div key={group} ref={group === "subs" ? bench : null} tabIndex={group === "subs" ? -1 : undefined} className="fxsquad">
           <div className="fxdivider">
             <strong>{group === "xi" ? "Starting XI" : "Bench"}</strong>
-            {group === "xi" ? <button onClick={() => jump(bench)}>View bench ↓</button> : <button onClick={() => jump(xi)}>Starting XI ↑</button>}
+            {group === "xi" ? <button onClick={() => jump(bench)}>View bench</button> : <button onClick={() => jump(xi)}>Back to starting XI</button>}
           </div>
           {group === "subs" && (
             <div className="fxbenchclubs">

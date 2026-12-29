@@ -1,5 +1,5 @@
 import "server-only";
-import { db } from "./db";
+import { db, hasDatabase } from "./db";
 import { isoDay, LEAGUE_ZONES, normalise } from "./football";
 
 const CHECK_EVERY = 30 * 60 * 1000;
@@ -52,48 +52,76 @@ function reconcile(matches: FeedMatch[], aliases: Map<string, string>, fixtures:
 async function refreshLeague(id: number, code: string, now: number) {
   const sql = db();
   const today = isoDay(now, LEAGUE_ZONES[id]);
-  const fixtures = await sql<Due[]>`
-    select f.id, f.match_date::text as match_date, f.home, f.away, r.home_goals, r.away_goals
-    from fixtures f left join results r on r.fixture_id = f.id
-    where f.league_id = ${id} and f.match_date < ${today}`;
+  const { data: rows } = await sql
+    .from("fixtures")
+    .select("id, match_date, home, away, results(home_goals, away_goals)")
+    .eq("league_id", id)
+    .lt("match_date", today)
+    .throwOnError();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped client, shape fixed by the select above
+  const fixtures: Due[] = (rows as any[]).map(({ results, ...f }) => ({
+    ...f,
+    home_goals: results?.home_goals ?? null,
+    away_goals: results?.away_goals ?? null,
+  }));
   if (!fixtures.some((f) => f.home_goals === null)) return null;
 
   // Claim the check first so concurrent requests do not all fetch the same feed.
-  const claimed = await sql`
-    insert into feed_checks (league_id, checked_at, local_day) values (${id}, ${new Date(now)}, ${today})
-    on conflict (league_id) do update set checked_at = excluded.checked_at, local_day = excluded.local_day
-    where feed_checks.checked_at <= ${new Date(now - CHECK_EVERY)} or feed_checks.local_day <> excluded.local_day
-    returning league_id`;
-  if (!claimed.length) {
-    const [row] = await sql`select note from feed_checks where league_id = ${id}`;
-    return (row?.note as string | null) ?? null;
+  const check = { league_id: id, checked_at: new Date(now).toISOString(), local_day: today };
+  let { data: claimed } = await sql
+    .from("feed_checks")
+    .upsert(check, { onConflict: "league_id", ignoreDuplicates: true })
+    .select("league_id")
+    .throwOnError();
+  if (!claimed?.length) {
+    ({ data: claimed } = await sql
+      .from("feed_checks")
+      .update(check)
+      .eq("league_id", id)
+      .or(`checked_at.lte.${new Date(now - CHECK_EVERY).toISOString()},local_day.neq.${today}`)
+      .select("league_id")
+      .throwOnError());
+  }
+  if (!claimed?.length) {
+    const { data } = await sql.from("feed_checks").select("note").eq("league_id", id).maybeSingle().throwOnError();
+    return (data?.note as string | null) ?? null;
   }
 
   let note: string | null = null;
   try {
     const response = await fetch(feedUrl(code), { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error("Feed unavailable");
-    const aliasRows = await sql`select alias, club from team_aliases where league_id = ${id}`;
-    const aliases = new Map(aliasRows.map((a) => [a.alias as string, a.club as string]));
+    const { data: aliasRows } = await sql.from("team_aliases").select("alias, club").eq("league_id", id).throwOnError();
+    const aliases = new Map(aliasRows!.map((a) => [a.alias as string, a.club as string]));
     const { updates, conflicts } = reconcile((await response.json()).matches, aliases, fixtures);
-    for (const u of updates) {
-      await sql`
-        insert into results (fixture_id, home_goals, away_goals, observed_at, source_url)
-        values (${u.id}, ${u.home}, ${u.away}, ${new Date(now)}, ${feedUrl(code)})
-        on conflict (fixture_id) do nothing`;
+    if (updates.length) {
+      await sql
+        .from("results")
+        .upsert(
+          updates.map((u) => ({
+            fixture_id: u.id,
+            home_goals: u.home,
+            away_goals: u.away,
+            observed_at: new Date(now).toISOString(),
+            source_url: feedUrl(code),
+          })),
+          { onConflict: "fixture_id", ignoreDuplicates: true },
+        )
+        .throwOnError();
     }
     if (conflicts) note = "Some scores need review";
   } catch (error) {
     console.error(`Results refresh failed for league ${id}`, error);
     note = "Results unavailable";
   }
-  await sql`update feed_checks set note = ${note} where league_id = ${id}`;
+  await sql.from("feed_checks").update({ note }).eq("league_id", id).throwOnError();
   return note;
 }
 
 /** Returns true when at least one league is still waiting on a clean update. */
 export async function refreshResults(now = Date.now()) {
-  const leagues = await db()`select id, openfootball_code from leagues order by position`;
-  const notes = await Promise.all(leagues.map((l) => refreshLeague(l.id, l.openfootball_code, now)));
+  if (!hasDatabase()) return false; // nowhere to store them
+  const { data: leagues } = await db().from("leagues").select("id, openfootball_code").order("position").throwOnError();
+  const notes = await Promise.all(leagues!.map((l) => refreshLeague(l.id, l.openfootball_code, now)));
   return notes.some(Boolean);
 }

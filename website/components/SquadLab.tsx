@@ -1,8 +1,9 @@
 "use client";
 
-import { Download, Upload, UsersRound } from "lucide-react";
+import { Download, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { MAX_CSV_BYTES, parseSquad, POSITIONS, project, STATS, type Squad } from "@/lib/squad";
+import { Drawer } from "./controls";
 import { PageTitle, Select } from "./ui";
 
 const LEADER_LABELS = ["Goals", "Assists", "Shots on target"];
@@ -16,6 +17,7 @@ export function SquadLab() {
   const [venue, setVenue] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const help = useRef<HTMLDialogElement>(null);
 
   async function open(file: File | null) {
     try {
@@ -43,7 +45,6 @@ export function SquadLab() {
       <div className="stats">
         <section className="panel content">
           <h2>
-            <UsersRound />
             Starting XI &amp; player analysis
           </h2>
           <p>Use a team sheet to compare recent appearances and see who could start if a player misses the match. Files stay in your browser. These scenarios are separate from scored predictions.</p>
@@ -75,11 +76,13 @@ export function SquadLab() {
               {error}
             </p>
           )}
-          <details>
-            <summary>How the projection works</summary>
+          <button className="link" onClick={() => help.current?.showModal()}>
+            How the projection works
+          </button>
+          <Drawer title="How the projection works" dialog={help}>
             <p>Use one match day and a row for each earlier appearance. Give each player a unique ID and use the same availability status for all their rows. Missing stats stay unknown. Only use information available before kickoff.</p>
             <p>Starts and minutes across ten team games determine the lineup, with more weight on recent matches. Injured, suspended and unavailable players sit out. Doubtful players receive a 30% weight reduction. Seven formations are compared. Venue filters apply to individual form within the last ten appearances.</p>
-          </details>
+          </Drawer>
         </section>
         {squad && view && (
           <>
@@ -100,7 +103,7 @@ export function SquadLab() {
               </div>
               <div className="squads">
                 <div className="field">
-                  <strong>Projected XI · {view.shape || "Incomplete"}</strong>
+                  <strong>Projected XI, {view.shape || "Incomplete"}</strong>
                   {view.xi.length ? (
                     [...POSITIONS].reverse().map((pos) => (
                       <div key={pos}>

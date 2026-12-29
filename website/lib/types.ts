@@ -28,7 +28,7 @@ export type Club = { league: number; kit: string; views: ClubView[] };
 export type Result = { home: number; away: number; observed: number; source: string };
 export type Results = Record<string, Result>;
 
-export type Dataset = { games: Game[]; clubs: Record<string, Club>; results: Results };
+export type Dataset = { games: Game[]; clubs: Record<string, Club>; results: Results; sample?: boolean };
 
 export type LiveMatch = {
   id: string;
