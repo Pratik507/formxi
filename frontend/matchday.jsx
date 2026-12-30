@@ -78,7 +78,7 @@ export default function Matchday(){
   }catch{if(alive)report('Results refresh unavailable. Showing the last saved scores.')}}
   tick(Date.now());update()
   const timer=setInterval(()=>tick(Date.now()),30000)
-  const poll=setInterval(()=>{if(!document.hidden)update()},600000)
+  const poll=setInterval(()=>{if(!document.hidden)update()},120000)
   return ()=>{alive=false;clearInterval(timer);clearInterval(poll)}
  },[])
  const groups=useMemo(()=>{
