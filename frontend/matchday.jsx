@@ -1,7 +1,7 @@
 'use client'
 import {refresh,fromCache} from './results.mjs'
 import {useState,useEffect,useRef,useMemo} from 'react'
-import {BarChart3,Bookmark,CalendarDays,ChartNoAxesCombined,Check,ChevronRight,Clock3,Globe2,Info,LayoutGrid,Radio,Search,ShieldHalf,UsersRound,X,ChartPie,Activity,Target,History,CalendarCheck2,ArrowLeftRight} from 'lucide-react'
+import {BarChart3,Bookmark,CalendarDays,ChartNoAxesCombined,Check,ChevronLeft,ChevronRight,Clock3,Globe2,Info,LayoutGrid,Radio,Search,ShieldHalf,UsersRound,X,ChartPie,Activity,Target,History,CalendarCheck2,ArrowLeftRight} from 'lucide-react'
 import {leagues,leagueIds,normalize,state,pick,actual,summary,dayAt} from './logic.mjs'
 import {Flag,Kit} from './kit'
 import {Mark,Form,Select,pct,fmt,label,time} from './shared'
@@ -38,7 +38,9 @@ function useSaves(){
  useEffect(()=>{const t=setTimeout(()=>warn(''),3400);return()=>clearTimeout(t)},[notice])
  return {ids:saved,pending:[],notice,toggle}
 }
+const matchRoute=()=>location.hash.startsWith('#match/')?location.hash.slice(7):''
 export default function Matchday(){
+ const [open,setOpen]=useState(matchRoute),listY=useRef(0),fromList=useRef(false)
  const store=useSaves()
  const [page,show]=useState(()=>liveRoute()?5:0),[lg,league]=useState(0),[term,search]=useState(''),[zone,timezone]=useState(zones[0][0]),[tab,change]=useState('Upcoming'),[active,choose]=useState(''),[limit,more]=useState(12)
  const [now,tick]=useState(()=>Date.now()),[results,scores]=useState(()=>fromCache(null,Date.now())),[status,report]=useState(''),[compare,teams]=useState(['Coventry City','Chelsea'])
@@ -53,7 +55,12 @@ export default function Matchday(){
   return map
  },[live.data,live.error,results])
  useEffect(()=>{
-  function route(){show(old=>liveRoute()?5:old===5?0:old);window.scrollTo(0,0)}
+  function route(){
+   const id=matchRoute()
+   setOpen(id);show(old=>liveRoute()?5:old===5?0:old)
+   // Coming back from a match returns to the same place in the list.
+   requestAnimationFrame(()=>window.scrollTo(0,id||liveRoute()?0:listY.current))
+  }
   window.addEventListener('hashchange',route)
   return()=>window.removeEventListener('hashchange',route)
  },[])
@@ -89,14 +96,20 @@ export default function Matchday(){
  const list=tab==='Results'&&verdict!=='All'?groups.Results.filter(v=>(pick(v.d1)===actual(results[v.id]))===(verdict==='Correct')):groups[tab]||[],g=list.find(m=>m.id===active)||list[0]
  function jump(n){
   grade("All")
+  setOpen('');listY.current=0
   if(n===5){openScores();show(n);window.scrollTo(0,0);return}
-  if(liveRoute())history.replaceState(null,'',location.pathname+location.search)
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
   const pool=n===4?games.filter(x=>store.ids.includes(x.id)):games
   const firstTab=['Upcoming','Match window','Results','Awaiting'].find(k=>pool.some(x=>state(x,results[x.id],now)===k))
   show(n);league(0);search('');change(firstTab||'Upcoming');more(12);choose('');window.scrollTo(0,0)
  }
  function inspect(x){teams([x.home,x.away]);jump(1)}
- function select(x){if(inPlay.has(x.id))return openScores(inPlay.get(x.id).id);choose(x.id);top.current?.scrollIntoView({behavior:'instant',block:'start'})}
+ function select(x){if(inPlay.has(x.id))return openScores(inPlay.get(x.id).id);listY.current=window.scrollY;fromList.current=true;location.hash='match/'+x.id}
+ function back(){
+  if(fromList.current)return history.back()
+  history.replaceState(null,'',location.pathname+location.search);setOpen('');window.scrollTo(0,0)
+ }
+ const shown=games.find(x=>String(x.id)===open)
  function filter(id){grade("All");league(id);more(12);choose('')}
  function view(key){grade("All");change(key);more(12);choose('')}
  const totals=summary(games,results,'d1')
@@ -108,10 +121,19 @@ export default function Matchday(){
   <div className="account">{nav(4)}
   </div></div></header>
  <main className="wrap">
- <div className="title"><div><h1>{page===4?'Saved matches':areas[page][0]}</h1><span className="season">{page===5?'Scores & team sheets':'2026/27 season'}</span></div>
+ {!shown&&<div className="title"><div><h1>{page===4?'Saved matches':areas[page][0]}</h1><span className="season">{page===5?'Scores & team sheets':'2026/27 season'}</span></div>
  {[0,4,5].includes(page)&&<div className="tools">{page!==5&&<label className="search"><Search size={18}/><input value={term} placeholder="Search teams" type="search" aria-label="Search teams" onChange={e=>{search(e.target.value);more(12);choose('')}}/></label>}
- <Select label="Time zone" value={zone} set={v=>{timezone(v);try{localStorage.setItem('formxi.zone',v)}catch{}}} icon={<Globe2 size={16}/>} options={zones}/></div>}</div>
- {(page===0||page===4)&&<>
+ <Select label="Time zone" value={zone} set={v=>{timezone(v);try{localStorage.setItem('formxi.zone',v)}catch{}}} icon={<Globe2 size={16}/>} options={zones}/></div>}</div>}
+ {shown&&<>
+ <button className="back" onClick={back}><ChevronLeft size={18}/>Back to matches</button>
+ <div className="dashboard">
+ <div className="hero"><div className="hero-top"><span><Flag id={shown.league}/>{leagues[shown.league]}</span><Mark store={store} game={shown}/></div>
+ <div className="versus">{[shown.home,shown.away].map((name,i)=><div key={name} className={'club club'+i}><Kit name={name} size={101}/><h2>{name}</h2></div>)}
+ <div className="vs"><span>{label(shown,zone,false)}</span><strong>{inPlay.has(shown.id)?scoreText(inPlay.get(shown.id)):results[shown.id]?results[shown.id].home+' – '+results[shown.id].away:time(shown,zone)}</strong><small>{inPlay.has(shown.id)?'LIVE · '+liveLabel(inPlay.get(shown.id)):results[shown.id]?'FULL TIME':state(shown,results[shown.id],now)==='Match window'?'SCHEDULED WINDOW':shown.start?clock:'LOCAL DATE'}</small></div></div>
+ {inPlay.has(shown.id)?<button className="compare" onClick={()=>openScores(inPlay.get(shown.id).id)}><Radio size={16}/>Scorers & lineups</button>:<button className="compare" onClick={()=>inspect(shown)}><ArrowLeftRight size={16}/>Compare teams</button>}</div>
+ <Forecast key={shown.id} game={shown} result={results[shown.id]} tab={state(shown,results[shown.id],now)} inspect={inspect}/>
+ </div></>}
+ {!shown&&(page===0||page===4)&&<>
  {page===4&&<p className="info">Saved matches stay in this browser on this device. Live data by <a className="livecredit" target="_blank" rel="noreferrer nofollow" href="https://sportscore.com/">SportScore</a>.</p>}
  <div className="filters" aria-label="Filter competitions">{[0,...leagueIds].map(id=><button aria-pressed={lg===id} className={lg===id?'active':''} key={id} onClick={()=>filter(id)}>{id?<Flag id={id}/>:<Globe2 size={17}/>}{leagues[id]||'All leagues'}</button>)}</div>
  {!!matched.length&&<div className="track" aria-label="Forecast progress">
@@ -120,12 +142,7 @@ export default function Matchday(){
  {['Correct','Missed'].map((v,i)=><button key={v} disabled={!(i?checked.n-checked.correct:checked.correct)} onClick={()=>{view('Results');grade(v);window.scrollTo(0,0)}} className={i?'bad':'good'}>{i?checked.n-checked.correct:checked.correct} {v.toLowerCase()}</button>)}
  <button onClick={()=>view('Results')}>Review results <ChevronRight size={15}/></button></div>}
  {page===0&&<ScoresBar feed={live} lg={lg}/>}
- <div className={'dashboard '+(!g?'single':'')} ref={top}>
- {g&&<div className="hero"><div className="hero-top"><span><Flag id={g.league}/>{leagues[g.league]}</span><Mark store={store} game={g}/></div>
- <div className="versus">{[g.home,g.away].map((name,i)=><div key={name} className={'club club'+i}><Kit name={name} size={101}/><h2>{name}</h2></div>)}
- <div className="vs"><span>{label(g,zone,false)}</span><strong>{inPlay.has(g.id)?scoreText(inPlay.get(g.id)):results[g.id]?results[g.id].home+' – '+results[g.id].away:time(g,zone)}</strong><small>{inPlay.has(g.id)?'LIVE · '+liveLabel(inPlay.get(g.id)):results[g.id]?'FULL TIME':tab==='Match window'?'SCHEDULED WINDOW':g.start?clock:'LOCAL DATE'}</small></div></div>
- {inPlay.has(g.id)?<button className="compare" onClick={()=>openScores(inPlay.get(g.id).id)}><Radio size={16}/>Scorers & lineups</button>:<button className="compare" onClick={()=>inspect(g)}><ArrowLeftRight size={16}/>Compare teams</button>}</div>}
- {g&&<Forecast key={g.id} game={g} result={results[g.id]} tab={tab} inspect={inspect}/>}
+ <div className="dashboard single">
  <section className="panel schedule">
  <div className="tabs">{Object.keys(groups).filter(k=>k!=='Awaiting'||groups[k].length||k===tab).map(k=>{
  const Icon=({'Upcoming':CalendarDays,'Match window':Radio,'Results':History,'Awaiting':Clock3})[k];return <button aria-pressed={k===tab} key={k} onClick={()=>view(k)}><Icon size={17}/>{k}<i>{groups[k].length}</i></button>})}</div>
@@ -139,8 +156,8 @@ export default function Matchday(){
  const day=label(x,zone),running=inPlay.get(x.id),r=results[x.id],correct=r&&actual(r)===pick(x.d1)
  return <div key={x.id}>
  {(!i||day!==label(list[i-1],zone))&&<div className="day"><b>{day}</b><span>{r?'D1 result':'D1 pick'}</span></div>}
- <div className={'row '+(x.id===g.id?'current':'')}>
- <button className="game" aria-pressed={x.id===g.id} onClick={()=>select(x)}><span className="kick"><Flag id={x.league}/>{running?liveLabel(running):r?'FT':x.start?time(x,zone):'TBC'}</span>
+ <div className="row">
+ <button className="game" onClick={()=>select(x)}><span className="kick"><Flag id={x.league}/>{running?liveLabel(running):r?'FT':x.start?time(x,zone):'TBC'}</span>
  <span className="duo"><span>{x.home}<Kit name={x.home}/></span><em>{running?scoreText(running):r?r.home+' – '+r.away:'vs'}</em><span><Kit name={x.away}/>{x.away}</span></span>
  <span className={'outcome '+(r?correct?'good':'bad':'')}>{running?<span className="fxminute">LIVE</span>:r?(correct?'Correct':'Missed'):['Home','Draw','Away'][pick(x.d1)]+' '+Math.round(Math.max(...x.d1)*100)+'%'}</span></button>
  <Mark game={x} store={store}/></div></div>})}
