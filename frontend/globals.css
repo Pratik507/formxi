@@ -262,3 +262,7 @@ h2{font-size:17px;gap:8px}.prob>div{flex-direction:column;gap:6px;align-items:st
  .progressLeagues button{padding:10px;font-size:12px}.progressLeagues span{flex-wrap:wrap}.progressLeagues small{font-size:12px}
 }
 @media(max-width:1010px){.filters{flex-wrap:wrap}}
+
+/* Match page */
+.back{display:inline-flex;align-items:center;gap:6px;margin:18px 0 14px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.back:hover{border-color:var(--cyan)}
